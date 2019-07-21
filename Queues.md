@@ -84,6 +84,8 @@ ctx:close()
 
 ### Unbind Queue ###
 
+The code bellow unbind the 'xpto' queue with redirecting message from the 'amq.direct' exchange when the routing key is 'potato'.
+
 ```lua
 -- Import the AMQP Client Library
 local amqp = require("amqp")
