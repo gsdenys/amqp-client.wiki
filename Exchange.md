@@ -11,13 +11,15 @@ Each exchange have their routing algorithm that can be of four type as showed be
 
 This library provide beyond the routing algorithms, the possibility to use the others parameters as showed bellow:
 
-* __Name (_name_):__ The string name of Exchange; 
+* __Name (_exchange_):__ The string name of Exchange; 
 * __Type (_tpy_):__ The type of exchange in string format (direct, fanout, topic or headers);
 * __Durability (_durable_):__ boolean to define if queues are persisted to disk and thus survive broker restarts; 
 * __Auto Delete (_auto\_delete_):__ Boolean to define if the exchange needs to be removed when the last queue bound to it is unbound;
-* Other metadata (sometimes known as X-arguments)
+* __Passive (_passive_):__ Boolean to tell the server to reply with Declare-Ok if the exchange already exists with the same name, and raise an error if not.
+* __Internal (_internal_):__ If set, the exchange may not be used directly by publishers, but only when bound to other exchanges;
+* __No Wait (_no\_wait_):__ If set, the server will not respond to the method. The client should not wait for a reply method.
 
-## Using Exchange ##
+## Let's Code ##
 
 Our nexts steps is understend how to manipulate exchanges over AMQP protocol, and the nexts section will show us a way to start
 
