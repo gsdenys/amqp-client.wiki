@@ -10,4 +10,29 @@ Our nexts steps is understend how to manipulate exchanges over AMQP protocol, an
 
 ### Create an Exchange ###
 
- 
+
+
+
+```lua
+local amqp = require("amqp")
+local ctx = amqp:new({
+    role = "producer",
+    exchange = "amq.topic",
+    routing_key = 'xpto',
+    ssl = false,
+    user = "admin",
+    password = "admin"
+})
+local ok, err = ctx:connect("127.0.0.1",5672)
+local ok, err = ctx:setup()
+local ok, err = amqp.exchange_declare(ctx,{
+    exchange = "topic.xpto",
+    passive = false,
+    durable = true,
+    internal = false,
+    auto_delete = true
+})
+			
+ctx:teardown()
+ctx:close()
+```
