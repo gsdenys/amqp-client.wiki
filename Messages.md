@@ -8,6 +8,7 @@ The next sections will show you, with examples, how to works with messages using
 
 ### Publisher ###
 
+The code bellow publish a _Hello World_ message in the exchange _amq.topic_ with the routing key _test_. Note that the queue just will receive the message if there is a bind configured to this configuration.
 
 ```lua
 local amqp = require "amqp"
