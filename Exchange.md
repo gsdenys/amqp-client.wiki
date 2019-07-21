@@ -28,27 +28,32 @@ Our nexts steps is create the exchange manipulate code over AMQP protocol, and t
 The code bellow shows how to create a new _direct_ exchange with name _'art.xpto'_, _durable_ and with bit _auto\_delete_ as `true`.   
 
 ```lua
+-- Import the AMQP Client Library
 local amqp = require("amqp")
+
+-- Define the connection URL and Port 
+local host = "127.0.0.1"
+local port = 5672
+
+-- Connect to AMQP server
 local ctx = amqp:new({
-    role = "producer",
-    exchange = "amq.topic",
-    routing_key = 'xpto',
-    ssl = false,
+    role = "producer", 
     user = "admin",
     password = "admin"
 })
-
 local ok, err = ctx:connect("127.0.0.1",5672)
 local ok, err = ctx:setup()
 
--- Create a new Exchange named 'topic.xpto'
+-- Create a new direct exchange with name 'topic.xpto', 
+-- durable and with bit auto delete as true
 local ok, err = amqp.exchange_declare(ctx,{
     exchange = "drt.xpto",
     durable = true,
     auto_delete = true,
     typ = "direct"
 })
-			
+
+-- Finalize proccess and close connection
 ctx:teardown()
 ctx:close()
 ```
