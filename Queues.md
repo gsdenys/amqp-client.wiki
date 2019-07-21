@@ -118,6 +118,8 @@ ctx:close()
 
 ### Delete Queue ###
 
+The code bellow will delete the 'xpto' queue.
+
 ```lua
 -- Import the AMQP Client Library
 local amqp = require("amqp")
