@@ -9,15 +9,13 @@ Each exchange have their routing algorithm that can be of four type as showed be
 * __topic:__ Route messages to one or many queues based on matching between a message routing key and the pattern that was used to bind a queue to an exchange;
 * __header:__ Routing messages based on multiple attributes that are more easily expressed as message headers than a routing key
 
-Exchanges have several attributes associated with them:
+This library provide beyond the routing algorithms, the possibility to use the others parameters as showed bellow:
 
-* __Name__ - The name of Exchange; 
-* __Type (_tpy_)__ - The type of exchange (direct, fanout, topic, headers or some custom type);
-* Durability
-* Whether the exchange is auto-deleted when no longer used
+* __Name (_name_):__ The string name of Exchange; 
+* __Type (_tpy_):__ The type of exchange in string format (direct, fanout, topic or headers);
+* __Durability (_durable_):__ boolean to define if queues are persisted to disk and thus survive broker restarts; 
+* __Auto Delete (_auto\_delete_):__ Boolean to define if the exchange needs to be removed when the last queue bound to it is unbound;
 * Other metadata (sometimes known as X-arguments)
-
-Read more about exchange at [Ruby Bunny Page](http://rubybunny.info/articles/exchanges.html)
 
 ## Using Exchange ##
 
