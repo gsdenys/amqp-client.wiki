@@ -23,8 +23,11 @@ local ctx = amqp:new({
     user = "admin",
     password = "admin"
 })
+
 local ok, err = ctx:connect("127.0.0.1",5672)
 local ok, err = ctx:setup()
+
+-- Create a new Exchange named 'topic.xpto'
 local ok, err = amqp.exchange_declare(ctx,{
     exchange = "topic.xpto",
     passive = false,
