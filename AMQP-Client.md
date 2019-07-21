@@ -14,3 +14,4 @@ Installing https://luarocks.org/amqp-client-1.2.0-1.src.rock
 amqp-client 1.2.0-1 is now installed in /usr/local (license: Apache 2.0)
 ```
 
+Read the others pages to know how to use this library
