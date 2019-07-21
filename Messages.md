@@ -8,7 +8,7 @@ The next sections will show you, with examples, how to works with messages using
 
 ### Publisher ###
 
-The code bellow publish a _Hello World_ message in the exchange _amq.topic_ with the routing key _test_. Note that the queue just will receive the message if there is a bind configured to this configuration.
+The code bellow publish a _Hello World_ message in the exchange _amq.topic_ with the routing key _test_. Note that the queue just will receive the message if there is a bind to this configuration.
 
 ```lua
 local amqp = require "amqp"
@@ -41,6 +41,7 @@ ctx:close()
 
 ### Consumer ###
 
+The code bellow shows how to start a loop to consume the queue _test_. Note that is necessary to create a callback to act each time there is a message in the queue.
 
 ```lua
 -- Import the AMQP Client Library
