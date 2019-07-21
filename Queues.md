@@ -11,7 +11,11 @@ Queues have properties that define how they behave. There is a set of mandatory 
 
 ## Let's Code ##
 
+Our nexts steps is create and manipulate a queue over AMQP protocol. The nexts section will present some source code using this library.
+
 ### Create new Queue ###
+
+The code bellow shows how to create a new queue named 'xpto', durable and with bit auto_delete as `true`.
 
 ```lua
 -- Import the AMQP Client Library
@@ -45,6 +49,8 @@ ctx:close()
 ```
 
 ### Bind Queue ###
+
+The code bellow bind the 'xpto' queue redirecting the message from 'amq.direct' exchange to this queue when the routing key is 'potato'.
 
 ```lua
 -- Import the AMQP Client Library
