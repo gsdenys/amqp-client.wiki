@@ -90,4 +90,4 @@ local ok, err = amqp.exchange_bind(ctx,{
 -- Finalize proccess and close connection
 ctx:teardown()
 ctx:close()
-``
+```
