@@ -1,3 +1,13 @@
+Queues store and forward messages. Queues can be configured in the server or created at runtime. Queues must be attached to at least one exchange in order to receive messages from publishers.
+
+Queues have properties that define how they behave. There is a set of mandatory properties and a map of optional ones:
+
+* __Name (_queue_):__ The name of queue;
+* __Durable (_durable_):__ The queue will survive a broker restart;
+* __Exclusive (_exclusive_):__ Used by only one connection and the queue will be deleted when that connection closes;
+* __Auto-delete (_auto\_delete_):__ Queue that has had at least one consumer is deleted when last consumer unsubscribes;
+* __Passive (_passive_):__ Bit to tell the server to reply with Declare-Ok if the queue already exists with the same name, and raise an error if not.
+
 
 ## Let's Code ##
 
