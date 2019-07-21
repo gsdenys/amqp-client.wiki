@@ -1,0 +1,2 @@
+This library works with socket connections, that provides methods for a client to establish a network connection to a server, and for both peers to operate the connection thereafter. The used socket can be [NGINX](https://www.nginx.com) socket, [cqueues](https://luarocks.org/modules/daurnimator/cqueues) socket or [luasocket](https://luarocks.org/modules/luasocket/luasocket) socket. So, you needs to have one of this libraries installed.
+
