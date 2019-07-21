@@ -21,12 +21,11 @@ This library provide beyond the routing algorithms, the possibility to use the o
 
 ## Let's Code ##
 
-Our nexts steps is understend how to manipulate exchanges over AMQP protocol, and the nexts section will show us a way to start
+Our nexts steps is create the exchange manipulate code over AMQP protocol, and the nexts section will present some source code using this library.
 
-### Create an Exchange ###
+### Create a new Exchange ###
 
-
-
+The code bellow shows how to create a new _direct_ exchange with name _'art.xpto'_, _durable_ and with bit _auto\_delete_ as `true`.   
 
 ```lua
 local amqp = require("amqp")
@@ -44,11 +43,10 @@ local ok, err = ctx:setup()
 
 -- Create a new Exchange named 'topic.xpto'
 local ok, err = amqp.exchange_declare(ctx,{
-    exchange = "topic.xpto",
-    passive = false,
+    exchange = "drt.xpto",
     durable = true,
-    internal = false,
-    auto_delete = true
+    auto_delete = true,
+    typ = "direct"
 })
 			
 ctx:teardown()
