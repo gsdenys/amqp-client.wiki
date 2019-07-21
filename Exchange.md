@@ -57,3 +57,37 @@ local ok, err = amqp.exchange_declare(ctx,{
 ctx:teardown()
 ctx:close()
 ```
+
+### Bind an Exchange ###
+
+The code bellow bind an '_amq.direct_' exchange redirecting the message to the '_drx.xpto_' exchange with when the routing key is '_potato_' (the '_drx.xpto_' exchange needs to exist)
+
+```lua
+-- Import the AMQP Client Library
+local amqp = require("amqp")
+
+-- Define the connection URL and Port 
+local host = "127.0.0.1"
+local port = 5672
+
+-- Connect to AMQP server
+local ctx = amqp:new({
+    role = "producer",
+    user = "admin",
+    password = "admin"
+})
+local ok, err = ctx:connect("127.0.0.1",5672)
+local ok, err = ctx:setup()
+
+-- Bind the 'amq.direct' to the 'drx.xpto' exchange with
+-- the routing key 'potato' (the 'drx.xpto' exchange needs to exist)
+local ok, err = amqp.exchange_bind(ctx,{
+        source = "amq.direct",
+        destination = "drt.xpto",
+        routing_key = "potato"
+})
+
+-- Finalize proccess and close connection
+ctx:teardown()
+ctx:close()
+``
