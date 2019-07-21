@@ -7,7 +7,7 @@ Queues have properties that define how they behave. There is a set of mandatory 
 * __Exclusive (_exclusive_):__ Used by only one connection and the queue will be deleted when that connection closes;
 * __Auto-delete (_auto\_delete_):__ Queue that has had at least one consumer is deleted when last consumer unsubscribes;
 * __Passive (_passive_):__ Bit to tell the server to reply with Declare-Ok if the queue already exists with the same name, and raise an error if not.
-
+* __No Wait (_no_wait_):__ If set, the server will not respond to the method. The client should not wait for a reply method.
 
 ## Let's Code ##
 
